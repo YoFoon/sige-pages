@@ -84,9 +84,9 @@
       content: ""; position:absolute; top: -1px; right: 15px; width: 14px; height: 22px;
       background: #c85932; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
     }
-    .nap { position: relative; width: min(91%, 31vh, 292px); margin: clamp(16px, 4vh, 44px) auto 0; flex: none; }
-    .nap img { display: block; width: 100%; }
-    .nap svg { position: absolute; width: 20%; height: auto; left: 42%; top: -19%; color: #a17b55; stroke-width: 2.3; }
+    .nap { position: relative; width: min(91%, 31vh, 292px); aspect-ratio: 640 / 246; margin: clamp(16px, 4vh, 44px) auto 0; flex: none; }
+    .nap img { position: absolute; bottom: 0; left: 0; width: 100%; }
+    .nap svg { display: none; position: absolute; width: 20%; height: auto; left: 42%; top: -19%; color: #a17b55; stroke-width: 2.3; }
     main {
       min-width: 0; min-height: 0; padding: clamp(12px, 2.5vh, 30px) clamp(24px, 4vw, 76px);
       display: grid; place-items: center;
@@ -243,7 +243,10 @@
       .original { width: 42px; }
       .pager button { font-size: 14px; min-width: 92px; height: 40px; }
     }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+      .nap svg { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -266,7 +269,10 @@
       </nav>
       <figure class="nap" aria-hidden="true">
         <svg viewBox="0 0 70 40"><path d="m5 30 7-1-6 8 8-1m6-17 10-2-8 12 11-2m4-21 15-3-11 18 16-3"/></svg>
-        <img src="sleeping-cats.png" alt="">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce), (max-height: 720px), (max-width: 840px), (max-aspect-ratio: 1/1)" srcset="sleeping-cats.png">
+          <img src="sleeping-cats.gif" alt="">
+        </picture>
       </figure>
     </aside>
     <main aria-label="漫画阅读区">
