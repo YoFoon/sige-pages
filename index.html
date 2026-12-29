@@ -70,7 +70,7 @@
       width: clamp(54px, 7.8vh, 76px); aspect-ratio: 1; flex: none;
       background: #e9d9bc;
     }
-    .thumb img { position: absolute; max-width: none; height: auto; }
+    .thumb img { position: absolute; width: 100%; max-width: none; height: auto; }
     .thumb::after { content:""; position:absolute; inset:0; border-radius: inherit; box-shadow: inset 0 0 0 1px #43270822; }
     .entry-text { display: grid; gap: 4px; min-width: 0; }
     .entry small { font-size: 12px; color: var(--muted); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
@@ -269,10 +269,7 @@
       </nav>
       <figure class="nap" aria-hidden="true">
         <svg viewBox="0 0 70 40"><path d="m5 30 7-1-6 8 8-1m6-17 10-2-8 12 11-2m4-21 15-3-11 18 16-3"/></svg>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce), (max-height: 720px), (max-width: 840px), (max-aspect-ratio: 1/1)" srcset="sleeping-cats.png">
-          <img src="sleeping-cats.gif" alt="">
-        </picture>
+        <img alt="" loading="lazy" fetchpriority="low">
       </figure>
     </aside>
     <main aria-label="漫画阅读区">
@@ -301,7 +298,7 @@
           </div>
         </div>
         <div class="sheet">
-          <img id="art" alt="" draggable="false">
+          <img id="art" alt="" draggable="false" fetchpriority="high">
           <div class="spots"></div>
           <video id="movie" controls playsinline preload="none" hidden></video>
           <p class="warning" role="alert">请完整解压画册，保留同目录的 catalog.js 和图片，并用浏览器打开 index.html。</p>
@@ -318,7 +315,7 @@
       </div>
     </main>
   </div>
-  <script src="catalog.js"></script>
+  <script src="catalog.js?v=2"></script>
   <script>
     const $ = selector => document.querySelector(selector);
     const shelf = $('#shelf'), sheet = $('.sheet'), art = $('#art'), warning = $('.warning');
@@ -326,20 +323,45 @@
     const motion = $('#motion'), movie = $('#movie');
     const pad = n => String(n).padStart(2, '0');
     const corners = ['左上', '右上', '左下', '右下'];
+    const online = /^https?:$/.test(location.protocol) && typeof onlineMedia !== 'undefined';
+    const media = online ? onlineMedia : {};
+    const source = file => media[file]?.src || encodeURIComponent(file);
+    const backup = file => 'https://yofoon.github.io/sige-pages/' + encodeURIComponent(file);
     let current = -1, panel = -1;
+
+    function setupCats() {
+      const cats = $('.nap img');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const update = () => {
+        // 手机和矮屏的页脚不可见，连静图也无需下载。
+        if ($('.nap').getClientRects().length) {
+          const url = source(still.matches ? 'sleeping-cats.png' : 'sleeping-cats.gif');
+          if (cats.getAttribute('src') !== url) cats.src = url;
+        }
+      };
+      new ResizeObserver(update).observe($('.nap'));
+      still.addEventListener('change', update);
+      update();
+    }
 
     function makeEntry(story, index) {
       const entry = document.createElement('button');
       entry.className = 'entry';
-      entry.innerHTML = '<span class="thumb"><img alt="" loading="lazy"></span><span class="entry-text"><small></small><strong></strong></span>';
+      entry.innerHTML = '<span class="thumb"><img alt="" loading="lazy" fetchpriority="low"></span><span class="entry-text"><small></small><strong></strong></span>';
       entry.querySelector('small').textContent = '第 ' + pad(index + 1) + ' 篇';
       entry.querySelector('strong').textContent = story.title;
       const image = entry.querySelector('img');
-      const [x, y, size] = story.cover || [1, 1, 48];
-      image.style.width = 10000 / size + '%';
-      image.style.left = -100 * x / size + '%';
-      image.style.top = -100 * y / size + '%';
-      image.src = encodeURIComponent(story.file);
+      if (online) {
+        // 缩略图故障时保留文字目录，避免同时回源请求所有 PNG。
+        image.onerror = () => { image.hidden = true; };
+        image.src = media[story.file].thumb;
+      } else {
+        const [x, y, size] = story.cover || [1, 1, 48];
+        image.style.width = 10000 / size + '%';
+        image.style.left = -100 * x / size + '%';
+        image.style.top = -100 * y / size + '%';
+        image.src = encodeURIComponent(story.file);
+      }
       entry.onclick = () => show(index);
       shelf.append(entry);
     }
@@ -370,7 +392,7 @@
       if (watching) {
         movie.setAttribute('aria-label', story.title + ' · 漫动画。' + (story.panels?.join(' ') || ''));
         warning.hidden = true;
-        if (!movie.hasAttribute('src')) movie.src = encodeURIComponent(story.video);
+        if (!movie.hasAttribute('src')) movie.src = source(story.video);
         else movie.currentTime = 0;
         // 浏览器可能要求直接点击视频，此时仍可使用原生播放控件。
         movie.play().catch(() => {});
@@ -386,7 +408,8 @@
         $('#title').textContent = $('#title').title = story.title;
         document.title = story.title + ' · 顶顶一家';
         warning.hidden = true;
-        art.src = $('.original').href = encodeURIComponent(story.file);
+        art.src = source(story.file);
+        $('.original').href = media[story.file]?.original || encodeURIComponent(story.file);
       }
       panel = frame;
       whole.setAttribute('aria-pressed', !zoom && !watching);
@@ -433,7 +456,13 @@
       $('#total').textContent = '共 ' + stories.length + ' 篇';
       stories.forEach(makeEntry);
       art.onerror = () => {
-        warning.textContent = '无法打开 ' + stories[current].file + '，请检查文件是否和画册放在一起。';
+        const file = stories[current].file;
+        if (online && art.src !== backup(file)) {
+          art.src = $('.original').href = backup(file);
+          return;
+        }
+        warning.textContent = online ? '漫画暂时无法加载，请刷新重试。'
+          : '无法打开 ' + file + '，请检查文件是否和画册放在一起。';
         warning.hidden = false;
       };
       whole.onclick = () => show(current);
@@ -441,7 +470,13 @@
       motion.onclick = () => show(current, -1, true);
       movie.onerror = () => {
         if (movie.hidden) return;
-        warning.textContent = '动画无法播放，请确认已完整解压画册，或选择「整篇」阅读。';
+        if (online && movie.src !== backup(stories[current].video)) {
+          movie.src = backup(stories[current].video);
+          movie.play().catch(() => {});
+          return;
+        }
+        warning.textContent = online ? '动画暂时无法播放，可选择「整篇」阅读。'
+          : '动画无法播放，请确认已完整解压画册，或选择「整篇」阅读。';
         warning.hidden = false;
       };
       prev.onclick = () => turn(-1);
@@ -470,6 +505,7 @@
         turn(dx < 0 ? 1 : -1);
       }, { passive: false });
       show(0);
+      setupCats();
     }
     if (typeof stories !== 'undefined' && stories.length) start();
   </script>

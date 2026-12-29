@@ -93,4 +93,46 @@ const stories = [
     ]
   }
 ];
+// 在线资源由打包脚本生成。离线打开时仅使用本地文件。
+const onlineMedia = {
+  "01-tomorrow-zoo.png": {
+    "src": "https://geo-oss.yofoon.com/sige/01-tomorrow-zoo.2876d2c78c32e2ee.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/01-tomorrow-zoo-cover.568f46cddf41e0f7.webp",
+    "original": "https://geo-oss.yofoon.com/sige/01-tomorrow-zoo.6c9ff954cc4ac0fb.png"
+  },
+  "01-tomorrow-zoo.mp4": {
+    "src": "https://geo-oss.yofoon.com/sige/01-tomorrow-zoo.ad03216a7a133f62.mp4"
+  },
+  "02-lying-down.png": {
+    "src": "https://geo-oss.yofoon.com/sige/02-lying-down.591802acfff6faa4.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/02-lying-down-cover.11e29ebfdf08555d.webp",
+    "original": "https://geo-oss.yofoon.com/sige/02-lying-down.5eeba05db8491618.png"
+  },
+  "03-no-strength-caption-handdrawn.png": {
+    "src": "https://geo-oss.yofoon.com/sige/03-no-strength-caption-handdrawn.dd7e75466a555937.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/03-no-strength-caption-handdrawn-cover.be6ecf5e75b7a100.webp",
+    "original": "https://geo-oss.yofoon.com/sige/03-no-strength-caption-handdrawn.c0a5b06777c410a7.png"
+  },
+  "04-sharing-caption-handdrawn.png": {
+    "src": "https://geo-oss.yofoon.com/sige/04-sharing-caption-handdrawn.c8766c3ad5384ba4.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/04-sharing-caption-handdrawn-cover.e1f97a773ddebfdf.webp",
+    "original": "https://geo-oss.yofoon.com/sige/04-sharing-caption-handdrawn.489d2a4b13711b0b.png"
+  },
+  "05-keep-you-company.png": {
+    "src": "https://geo-oss.yofoon.com/sige/05-keep-you-company.3cc763546dba945c.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/05-keep-you-company-cover.6aebe882cae4244f.webp",
+    "original": "https://geo-oss.yofoon.com/sige/05-keep-you-company.46f0dd041c856c23.png"
+  },
+  "06-where-did-you-go.png": {
+    "src": "https://geo-oss.yofoon.com/sige/06-where-did-you-go.8ee9c3ed09d714ad.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/06-where-did-you-go-cover.4594e6f02185f65a.webp",
+    "original": "https://geo-oss.yofoon.com/sige/06-where-did-you-go.3338aac7f6f5b2b2.png"
+  },
+  "sleeping-cats.png": {
+    "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-still.ca777416d3f16aac.webp"
+  },
+  "sleeping-cats.gif": {
+    "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-motion.e256c79efa29fa9f.webp"
+  }
+};
 if (typeof module !== "undefined") module.exports = stories;
