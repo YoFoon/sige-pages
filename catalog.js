@@ -91,6 +91,21 @@ const stories = [
       "顶顶把手机贴在耳边，仰着小脸。她问「妈妈，你洗碗洗着洗着洗到哪里去了呀？」",
       "火锅店里，爸爸用筷子夹起一片肉，笑眯眯地看着接电话的妈妈。两人面前的鸳鸯锅正冒着热气。妈妈笑着答「洗到和爸爸吃火锅去啦」"
     ]
+  },
+  {
+    "title": "阿贝贝熬不住了",
+    "file": "07-abebe.png",
+    "cover": [
+      5,
+      13,
+      36
+    ],
+    "panels": [
+      "顶顶扮小医生，戴着蓝色听诊器，把听头按在毛绒小青蛙阿贝贝的肚子上。顶顶说「他吃坏肚子了，肚子痛，要拉肚子。」",
+      "顶顶抱着阿贝贝，抬头看着弯下腰来的妈妈。妈妈问「他为什么肚子痛呀，吃了什么不该吃的呀？」",
+      "顶顶搂着阿贝贝，竖起一根小手指。她一本正经地说「他喝了很多冰牛奶，还是过期的冰牛奶，所以肚子痛。」",
+      "顶顶把阿贝贝放在自己的小马桶上。阿贝贝端端正正地坐着，脸上还挂着微笑。顶顶在画外喊「妈妈，妈妈，小青蛙阿贝贝熬不住了，他放了很多屁，他要去小马桶上拉臭臭！」"
+    ]
   }
 ];
 // 在线资源由打包脚本生成。离线打开时仅使用本地文件。
@@ -127,6 +142,11 @@ const onlineMedia = {
     "src": "https://geo-oss.yofoon.com/sige/06-where-did-you-go.8ee9c3ed09d714ad.webp",
     "thumb": "https://geo-oss.yofoon.com/sige/06-where-did-you-go-cover.4594e6f02185f65a.webp",
     "original": "https://geo-oss.yofoon.com/sige/06-where-did-you-go.3338aac7f6f5b2b2.png"
+  },
+  "07-abebe.png": {
+    "src": "https://geo-oss.yofoon.com/sige/07-abebe.f12fb43bd4936c53.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/07-abebe-cover.f0c5be94306ac429.webp",
+    "original": "https://geo-oss.yofoon.com/sige/07-abebe.eb1455d7c03e0aae.png"
   },
   "sleeping-cats.png": {
     "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-still.ca777416d3f16aac.webp"
