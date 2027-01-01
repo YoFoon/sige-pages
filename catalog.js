@@ -106,6 +106,21 @@ const stories = [
       "顶顶搂着阿贝贝，竖起一根小手指。她一本正经地说「他喝了很多冰牛奶，还是过期的冰牛奶，所以肚子痛。」",
       "顶顶把阿贝贝放在自己的小马桶上。阿贝贝端端正正地坐着，脸上还挂着微笑。顶顶在画外喊「妈妈，妈妈，小青蛙阿贝贝熬不住了，他放了很多屁，他要去小马桶上拉臭臭！」"
     ]
+  },
+  {
+    "title": "饼干哭了",
+    "file": "08-crying-cracker.png",
+    "cover": [
+      9,
+      1,
+      31
+    ],
+    "panels": [
+      "外婆骑着小电动车，顶顶坐在她身前，双手拿着一片圆圆的薄脆饼。前轮压过凸起的砖缝，车子颠了一下。",
+      "顶顶低头看着手心，薄脆饼已经碎成了好几块。顶顶说「阿布，饼干哭了。」",
+      "外婆低头看着顶顶，顶顶也仰起脸来看她。外婆问「怎么哭了呀？」",
+      "顶顶把手里的碎饼干捧高了一点，仰着脸，认真地跟外婆解释。顶顶说「太颠了，把饼干的骨头都颠破了，所以它哭啦！」"
+    ]
   }
 ];
 // 在线资源由打包脚本生成。离线打开时仅使用本地文件。
@@ -147,6 +162,11 @@ const onlineMedia = {
     "src": "https://geo-oss.yofoon.com/sige/07-abebe.f12fb43bd4936c53.webp",
     "thumb": "https://geo-oss.yofoon.com/sige/07-abebe-cover.f0c5be94306ac429.webp",
     "original": "https://geo-oss.yofoon.com/sige/07-abebe.eb1455d7c03e0aae.png"
+  },
+  "08-crying-cracker.png": {
+    "src": "https://geo-oss.yofoon.com/sige/08-crying-cracker.3d481731fc73d8dd.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/08-crying-cracker-cover.bcc2ba7c41aa1991.webp",
+    "original": "https://geo-oss.yofoon.com/sige/08-crying-cracker.ea81e20cf5b714d5.png"
   },
   "sleeping-cats.png": {
     "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-still.ca777416d3f16aac.webp"
