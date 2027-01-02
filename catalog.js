@@ -136,6 +136,21 @@ const stories = [
       "顶顶歪着脑袋凑过去，仔细打量妈妈眼镜腿下的那只耳朵。",
       "勺子搁在碗里。顶顶伸出小食指，朝妈妈的耳朵指了指。顶顶问「妈妈，你的耳朵睡觉了吗？」"
     ]
+  },
+  {
+    "title": "五个弟弟，一个妹妹",
+    "file": "10-five-brothers.png",
+    "cover": [
+      56.5,
+      11.85,
+      37.6
+    ],
+    "panels": [
+      "饭桌上，妈妈停下筷子，笑着看向顶顶。顶顶握着小勺抬起头。妈妈问「顶顶，你想不想妈妈给你生弟弟妹妹？」",
+      "顶顶笑得眼睛弯弯，一只手张开五指，另一只手竖起一根食指。顶顶说「好的呀，我要五个弟弟，一个妹妹。」",
+      "妈妈笑着扬起眉毛，往顶顶跟前凑了凑。妈妈问「为什么这么多弟弟妹妹呀？」",
+      "顶顶张开两条小胳膊，仰起脸认真地比划。妈妈低头摸了摸自己的肚子。顶顶说「因为妈妈你的肚子那么大。」"
+    ]
   }
 ];
 // 在线资源由打包脚本生成。离线打开时仅使用本地文件。
@@ -187,6 +202,11 @@ const onlineMedia = {
     "src": "https://geo-oss.yofoon.com/sige/09-sleepy-ears.04c2fd4276be2dad.webp",
     "thumb": "https://geo-oss.yofoon.com/sige/09-sleepy-ears-cover.e927aeb3fd623623.webp",
     "original": "https://geo-oss.yofoon.com/sige/09-sleepy-ears.dc321061ed2342df.png"
+  },
+  "10-five-brothers.png": {
+    "src": "https://geo-oss.yofoon.com/sige/10-five-brothers.4f6073dacfeef4b2.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/10-five-brothers-cover.a03b0e46ec2b0d13.webp",
+    "original": "https://geo-oss.yofoon.com/sige/10-five-brothers.59e44aedee68ea9b.png"
   },
   "sleeping-cats.png": {
     "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-still.ca777416d3f16aac.webp"
