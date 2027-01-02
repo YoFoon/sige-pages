@@ -151,6 +151,21 @@ const stories = [
       "妈妈笑着扬起眉毛，往顶顶跟前凑了凑。妈妈问「为什么这么多弟弟妹妹呀？」",
       "顶顶张开两条小胳膊，仰起脸认真地比划。妈妈低头摸了摸自己的肚子。顶顶说「因为妈妈你的肚子那么大。」"
     ]
+  },
+  {
+    "title": "20 个星星",
+    "file": "11-twenty-stars.png",
+    "cover": [
+      58,
+      60,
+      39.2
+    ],
+    "panels": [
+      "爸爸蹲在顶顶面前，手里拿着一个空衣架。顶顶仰起脸看他，身后的粉色兔子奖励板上排满了小星星。爸爸说「顶顶，爸爸没裤子穿了。」",
+      "顶顶笑得眼睛弯弯，两条小胳膊张得大大的。顶顶说「我长大后给你买好多裤子。」",
+      "爸爸笑着指向奖励板。顶顶转过身，伸手去摘一颗星星。爸爸问「你愿意用20个星星给爸爸买一条裤子吗？」",
+      "爸爸手里已经有了满满一捧星星。顶顶捏着一颗往爸爸掌心里放，抬眼看他。顶顶说「嗯，我愿意。」"
+    ]
   }
 ];
 // 在线资源由打包脚本生成。离线打开时仅使用本地文件。
@@ -207,6 +222,11 @@ const onlineMedia = {
     "src": "https://geo-oss.yofoon.com/sige/10-five-brothers.4f6073dacfeef4b2.webp",
     "thumb": "https://geo-oss.yofoon.com/sige/10-five-brothers-cover.a03b0e46ec2b0d13.webp",
     "original": "https://geo-oss.yofoon.com/sige/10-five-brothers.59e44aedee68ea9b.png"
+  },
+  "11-twenty-stars.png": {
+    "src": "https://geo-oss.yofoon.com/sige/11-twenty-stars.f3dde3a44b2b331d.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/11-twenty-stars-cover.e254cb98ef602bae.webp",
+    "original": "https://geo-oss.yofoon.com/sige/11-twenty-stars.5303b0502db05f39.png"
   },
   "sleeping-cats.png": {
     "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-still.ca777416d3f16aac.webp"
