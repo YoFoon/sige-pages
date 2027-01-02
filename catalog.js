@@ -121,6 +121,21 @@ const stories = [
       "外婆低头看着顶顶，顶顶也仰起脸来看她。外婆问「怎么哭了呀？」",
       "顶顶把手里的碎饼干捧高了一点，仰着脸，认真地跟外婆解释。顶顶说「太颠了，把饼干的骨头都颠破了，所以它哭啦！」"
     ]
+  },
+  {
+    "title": "耳朵睡觉了吗？",
+    "file": "09-sleepy-ears.png",
+    "cover": [
+      1,
+      51,
+      48
+    ],
+    "panels": [
+      "饭桌上，顶顶举着一勺米饭，抬头看着身旁的妈妈。顶顶说「妈妈，你听错了。」",
+      "妈妈低下头，笑着看向顶顶。妈妈问「妈妈哪里听错了？」",
+      "顶顶歪着脑袋凑过去，仔细打量妈妈眼镜腿下的那只耳朵。",
+      "勺子搁在碗里。顶顶伸出小食指，朝妈妈的耳朵指了指。顶顶问「妈妈，你的耳朵睡觉了吗？」"
+    ]
   }
 ];
 // 在线资源由打包脚本生成。离线打开时仅使用本地文件。
@@ -167,6 +182,11 @@ const onlineMedia = {
     "src": "https://geo-oss.yofoon.com/sige/08-crying-cracker.3d481731fc73d8dd.webp",
     "thumb": "https://geo-oss.yofoon.com/sige/08-crying-cracker-cover.bcc2ba7c41aa1991.webp",
     "original": "https://geo-oss.yofoon.com/sige/08-crying-cracker.ea81e20cf5b714d5.png"
+  },
+  "09-sleepy-ears.png": {
+    "src": "https://geo-oss.yofoon.com/sige/09-sleepy-ears.04c2fd4276be2dad.webp",
+    "thumb": "https://geo-oss.yofoon.com/sige/09-sleepy-ears-cover.e927aeb3fd623623.webp",
+    "original": "https://geo-oss.yofoon.com/sige/09-sleepy-ears.dc321061ed2342df.png"
   },
   "sleeping-cats.png": {
     "src": "https://geo-oss.yofoon.com/sige/sleeping-cats-still.ca777416d3f16aac.webp"
